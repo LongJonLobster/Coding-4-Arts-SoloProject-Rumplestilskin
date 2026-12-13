@@ -5,8 +5,9 @@ class InGameObject {
     this.objectRot = objectTransform.rotation;
     this.objectSize = objectTransform.scale;
 
+    // variables to be set by smoothMove for interpolation
     this.lerpPPos;
-    this.lerpFPos;
+    this.lerpDest = [];
     this.lerpMoveSpeed;
     this.lerpRefTime;
     this.still = true;
@@ -18,18 +19,6 @@ class InGameObject {
   render() {
     push()
 
-      // handles the objects coordinates if it's currently moving via interpolation
-      if(!this.still) {
-        // the amount of seconds
-        let t = (millis() - this.lerpRefTime) * 0.001 * this.lerpMoveSpeed;
-        let v =  sin(t);
-
-        this.objectPos = p5.Vector.lerp(this.lerpPPos, this.lerpFPos, v);
-
-        if(v >=0.95) {
-          this.still = true;
-        }
-      }
       
       translate(this.objectPos);
       rotate(this.objectRot);
@@ -37,13 +26,38 @@ class InGameObject {
     pop()
   }
 
+  handleMovement() {
+    // handles the objects coordinates if it's currently moving via interpolation
+    if(!this.still) {
+      // the amount of seconds since it started lerping * move speed
+      let t = (millis() - this.lerpRefTime) * 0.001 * this.lerpMoveSpeed;
+      let v =  sin(t);
+
+      this.objectPos = p5.Vector.lerp(this.lerpPPos, this.lerpDest[0], v);
+
+      if(v >=0.99) {
+        this.objectPos = this.lerpDest[0];
+        if(this.lerpDest.length > 1) {
+          // if there are still destinations to be reached, re-calls the function with the already reached destination cut out
+
+          this.lerpDest = this.lerpDest.slice(1);
+          this.smoothMove(this.lerpMoveSpeed, ...this.lerpDest);
+
+        } else {
+          
+          this.still = true;
+        }
+        
+      }
+    }
+  }
+
   // for moving things around with interpolation in RPG menu mode
-  smoothMove(destination, speed) {
+  smoothMove(speed, ...destinations) {
     this.lerpPPos = this.objectPos;
-    this.lerpFPos = destination;
+    this.lerpDest = destinations;
     this.lerpMoveSpeed = speed;
     this.lerpRefTime = millis();
     this.still = false;
   }
-  
 }
