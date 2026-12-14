@@ -1,6 +1,23 @@
+Project by Jon C
+
+I went into this project with one goal: create a game where you have to use actual unintentional bugs or oversights to
+beat the bad guy. The idea was to have a foe that had literally changed the code of the game so that he couldn't be beaten
+even going as far changing the controls and UI to be as obtuse as possible, making himself dodge every attack, and even
+leaving diegetic comments in the code japing at how invincible he is, and the player having to use either an intentionally programmed oversight or a real
+organic one if I was lucky, to be able to beat him. I think it turned out great!
+
+Can you find the oversight that allows you to beat him? Hint: the antagonists own code comments might help you!
+
+
+also shoutout to this:
 This was a typo that took 3 hours to find. Can you see it
     
     <script scr="./object_class.js"></script>
     <script src="sketch.js"></script>
+
+
+
+
+
 
     
