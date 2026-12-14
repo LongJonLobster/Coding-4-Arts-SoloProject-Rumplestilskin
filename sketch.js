@@ -97,10 +97,10 @@ let dialogIndex = 0;
 
 // loads all the assets
 function preload() {
-  crtGif = loadImage("crtGif.gif");
-  crt = loadImage("crt.jpg");
-  static = createAudio("OminousStatic.wav");
-  powerOut = createAudio("PowerOut.wav");
+  crtGif = loadImage("Assets/crtGif.gif");
+  crt = loadImage("Assets/crt.jpg");
+  static = createAudio("Assets/OminousStatic.wav");
+  powerOut = createAudio("Assets/PowerOut.wav");
 }
 
 function setup() {
@@ -412,6 +412,7 @@ function setupWinState() {
 
 // THIS IS ALL I SAY IN MY FINAL MOMENTS?... I SEE.
 function winState() {
+  image(crt, 0, 0, windowWidth, windowHeight);
   text("> ...OH", 10, 40);
 }
 
